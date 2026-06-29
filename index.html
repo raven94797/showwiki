@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>北师珠iGEM Wiki - 智能合成生物学平台</title>
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧬</text></svg>">
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                packages: {'[+]': ['newcommand', 'enclose', 'amsCd', 'cases', 'boldsymbol']},
+                macros: {
+                    'section': ['\\text{\\Large\\textbf{#1}}', 1],
+                    'subsection': ['\\text{\\large\\textbf{#1}}', 1],
+                    'subsubsection': ['\\text{\\textit{#1}}', 1],
+                    'label': ['', 1],
+                    'ref': ['\\text{[#1]}', 1],
+                    'cite': ['\\text{\\underline{#1}}', 1],
+                    'centering': '',
+                    'includegraphics': ['\\text{[图片:#1]}', 1],
+                    'caption': ['\\text{\\textit{#1}}', 1],
+                    'emph': ['{\\em #1}', 1],
+                    'qed': '\\square',
+                    'degree': '^\\circ',
+                    'vec': ['\\mathbf{#1}', 1],
+                    'mathscr': ['\\mathscr{#1}', 1],
+                    'alldots': '\\alldots',
+                    'pmod': ['\\pmod{#1}', 1],
+                    'bmod': ['\\bmod{#1}', 1],
+                    'card': '\\card',
+                    'vol': '\\vol',
+                    'grad': '\\grad',
+                    'curl': '\\curl',
+                    'laplace': '\\laplace'
+                },
+                environments: {
+                    'figure': ['', ''],
+                    'table': ['', ''],
+                    'equation': ['$$', '$$'],
+                    'align': ['$$\\begin{aligned}', '\\end{aligned}$$'],
+                    'align*': ['$$\\begin{aligned}', '\\end{aligned}$$'],
+                    'gather': ['$$', '$$'],
+                    'gather*': ['$$', '$$'],
+                    'equation*': ['$$', '$$'],
+                    'multline': ['$$', '$$'],
+                    'multline*': ['$$', '$$'],
+                    'split': ['', ''],
+                    'cases': ['$$\\begin{cases}', '\\end{cases}$$'],
+                    'aligned': ['', ''],
+                    'gathered': ['', ''],
+                    'alignedat': ['', ''],
+                    'matrix': ['$$\\begin{matrix}', '\\end{matrix}$$'],
+                    'pmatrix': ['$$\\begin{pmatrix}', '\\end{pmatrix}$$'],
+                    'bmatrix': ['$$\\begin{bmatrix}', '\\end{bmatrix}$$'],
+                    'Bmatrix': ['$$\\begin{Bmatrix}', '\\end{Bmatrix}$$'],
+                    'vmatrix': ['$$\\begin{vmatrix}', '\\end{vmatrix}$$'],
+                    'Vmatrix': ['$$\\begin{Vmatrix}', '\\end{Vmatrix}$$'],
+                    'array': ['', ''],
+                    'tabular': ['', ''],
+                    'itemize': ['', ''],
+                    'enumerate': ['', ''],
+                    'description': ['', ''],
+                    'list': ['', ''],
+                    'theorem': ['', ''],
+                    'lemma': ['', ''],
+                    'corollary': ['', ''],
+                    'proposition': ['', ''],
+                    'definition': ['', ''],
+                    'remark': ['', ''],
+                    'example': ['', ''],
+                    'proof': ['', ''],
+                    'note': ['', ''],
+                    'warning': ['', ''],
+                    'info': ['', ''],
+                    'abstract': ['', ''],
+                    'acknowledgments': ['', ''],
+                    'appendix': ['', ''],
+                    'bibliography': ['', ''],
+                    'index': ['', ''],
+                    'glossary': ['', ''],
+                    'contents': ['', ''],
+                    'listoffigures': ['', ''],
+                    'listoftables': ['', ''],
+                    'verbatim': ['', ''],
+                    'center': ['', '']
+                }
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">🧬</span>
+                <div>
+                    <div class="logo-text">BNU-iGEM</div>
+                    <div class="logo-subtext">智能合成生物学平台</div>
+                </div>
+            </a>
+            <nav class="main-nav">
+                <a href="#" class="nav-link home-link active" data-page="home">Home</a>
+                <div class="nav-dropdown">
+                    <button class="nav-dropdown-toggle">Project</button>
+                    <div class="nav-dropdown-content">
+                        <a href="#" class="nav-link" data-page="description">Description</a>
+                        <a href="#" class="nav-link" data-page="design">Design</a>
+                        <a href="#" class="nav-link" data-page="contribution">Contribution</a>
+                        <a href="#" class="nav-link" data-page="implementation">Implementation</a>
+                        <a href="#" class="nav-link" data-page="safety">Safety</a>
+                    </div>
+                </div>
+                <div class="nav-dropdown">
+                    <button class="nav-dropdown-toggle">Wet Lab</button>
+                    <div class="nav-dropdown-content">
+                        <a href="#" class="nav-link" data-page="engineering">Engineering</a>
+                        <a href="#" class="nav-link" data-page="notebook">Notebook</a>
+                        <a href="#" class="nav-link" data-page="result">Result</a>
+                        <a href="#" class="nav-link" data-page="protocol">Protocol</a>
+                        <a href="#" class="nav-link" data-page="parts">Parts</a>
+                        <a href="#" class="nav-link" data-page="proof-of-concept">Proof of Concept</a>
+                        <a href="#" class="nav-link" data-page="future">Future</a>
+                    </div>
+                </div>
+                <div class="nav-dropdown">
+                    <button class="nav-dropdown-toggle">Human Practice</button>
+                    <div class="nav-dropdown-content">
+                        <a href="#" class="nav-link" data-page="ihp">IHP</a>
+                        <a href="#" class="nav-link" data-page="education">Education</a>
+                        <a href="#" class="nav-link" data-page="inclusivity">Inclusivity</a>
+                        <a href="#" class="nav-link" data-page="collaboration">Collaboration</a>
+                    </div>
+                </div>
+                <label class="import-btn">
+                    <input type="file" id="importFileInput" accept=".json" style="display:none;">
+                    <span class="import-btn-text">📂 导入数据</span>
+                </label>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="content-loading" id="contentLoading">
+            <div class="loading-spinner"></div>
+            <p>正在加载内容...</p>
+        </div>
+        <div class="content-container" id="wikiContent">
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-info">
+                <p>© 2024 BNU-iGEM Team. All Rights Reserved.</p>
+                <p>北京师范大学珠海分校 | 智能合成生物学平台</p>
+            </div>
+            <div class="footer-links">
+                <a href="https://igem.org" target="_blank" class="footer-link">iGEM官网</a>
+                <a href="https://competition.igem.org" target="_blank" class="footer-link">竞赛信息</a>
+                <a href="#" class="footer-link">关于我们</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="markdown.js"></script>
+    <script src="images.js"></script>
+    <script src="core.js"></script>
+</body>
+</html>
