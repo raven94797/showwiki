@@ -58,7 +58,7 @@ async function loadWikiData() {
     if (CONFIG.DEBUG_MODE) console.log('[DEBUG] 开始加载wiki数据...');
     
     try {
-        const response = await fetch('wiki-backup-2026-06-29.json');
+        const response = await fetch('json/wiki-backup-2026-06-29.json');
         if (!response.ok) {
             throw new Error(`HTTP ${response.status}`);
         }
@@ -70,6 +70,7 @@ async function loadWikiData() {
         if (CONFIG.DEBUG_MODE) {
             console.log('[DEBUG] Wiki数据加载成功');
             console.log('[DEBUG] 页面数量:', Object.keys(data.pages || {}).length);
+            console.log('[DEBUG] description内容:', data.pages?.description?.record?.content);
         }
         
     } catch (error) {
@@ -116,12 +117,22 @@ async function loadWikiContent() {
     try {
         let pageData = null;
         
+        if (CONFIG.DEBUG_MODE) {
+            console.log('[DEBUG] 检查数据状态:');
+            console.log('[DEBUG] - wikiData存在:', !!CONFIG.wikiData);
+            console.log('[DEBUG] - wikiData.pages存在:', !!(CONFIG.wikiData && CONFIG.wikiData.pages));
+            console.log('[DEBUG] - 当前页面:', CONFIG.currentPage);
+        }
+        
         if (CONFIG.wikiData && CONFIG.wikiData.pages) {
             const pageInfo = CONFIG.wikiData.pages[CONFIG.currentPage];
+            if (CONFIG.DEBUG_MODE) {
+                console.log('[DEBUG] pageInfo:', pageInfo);
+            }
             if (pageInfo) {
                 if (pageInfo.record) {
                     pageData = pageInfo.record;
-                    if (CONFIG.DEBUG_MODE) console.log('[DEBUG] 从JSON文件读取数据');
+                    if (CONFIG.DEBUG_MODE) console.log('[DEBUG] 从JSON文件读取数据', pageData);
                 } else if (pageInfo.content) {
                     pageData = pageInfo;
                     if (CONFIG.DEBUG_MODE) console.log('[DEBUG] 从JSON文件读取数据(直接content)');
@@ -132,7 +143,7 @@ async function loadWikiContent() {
         if (!pageData) {
             if (CONFIG.FALLBACK_DATA[CONFIG.currentPage]) {
                 pageData = CONFIG.FALLBACK_DATA[CONFIG.currentPage];
-                if (CONFIG.DEBUG_MODE) console.log('[DEBUG] 使用备用数据');
+                if (CONFIG.DEBUG_MODE) console.log('[DEBUG] 使用备用数据:', CONFIG.currentPage);
             }
         }
         
