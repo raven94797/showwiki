@@ -157,36 +157,6 @@ body {
     padding: 0.5rem 1.25rem;
 }
 
-.import-btn {
-    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
-    color: white;
-    border: none;
-    padding: 0.5rem 1rem;
-    border-radius: 20px;
-    font-weight: 600;
-    font-size: 0.85rem;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    margin-left: auto;
-    box-shadow: 0 2px 8px rgba(17, 153, 142, 0.3);
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-}
-
-.import-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(17, 153, 142, 0.4);
-}
-
-.import-btn:active {
-    transform: translateY(0);
-}
-
-.import-btn-text {
-    pointer-events: none;
-}
-
 /* 页面内容 */
 .main-content {
     flex: 1;

@@ -2,10 +2,15 @@
  * 核心功能模块 - 应用初始化、导航、内容加载和渲染（仅读取版本）
  */
 
+CONFIG.wikiData = null;
+CONFIG.dataLoaded = false;
+
 function initApp() {
     initNavigation();
-    loadWikiContent();
     bindEventListeners();
+    loadWikiData().then(() => {
+        loadWikiContent();
+    });
 }
 
 function initNavigation() {
@@ -49,24 +54,32 @@ function initNavigation() {
     });
 }
 
-function getLocalData() {
+async function loadWikiData() {
+    if (CONFIG.DEBUG_MODE) console.log('[DEBUG] 开始加载wiki数据...');
+    
     try {
-        const stored = localStorage.getItem(CONFIG.LOCAL_STORAGE_KEY);
-        if (stored) {
-            return JSON.parse(stored);
+        const response = await fetch('wiki-backup-2026-06-29.json');
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
         }
+        const data = await response.json();
+        
+        CONFIG.wikiData = data;
+        CONFIG.dataLoaded = true;
+        
+        if (CONFIG.DEBUG_MODE) {
+            console.log('[DEBUG] Wiki数据加载成功');
+            console.log('[DEBUG] 页面数量:', Object.keys(data.pages || {}).length);
+        }
+        
     } catch (error) {
-        console.error('读取本地数据失败:', error);
-    }
-    return null;
-}
-
-function saveLocalData(data) {
-    try {
-        localStorage.setItem(CONFIG.LOCAL_STORAGE_KEY, JSON.stringify(data));
-        if (CONFIG.DEBUG_MODE) console.log('[DEBUG] 数据已保存到本地存储');
-    } catch (error) {
-        console.error('保存本地数据失败:', error);
+        console.error('[ERROR] 加载wiki数据失败:', error);
+        CONFIG.wikiData = null;
+        CONFIG.dataLoaded = false;
+        
+        if (CONFIG.DEBUG_MODE) {
+            console.log('[DEBUG] 将使用备用数据');
+        }
     }
 }
 
@@ -103,16 +116,15 @@ async function loadWikiContent() {
     try {
         let pageData = null;
         
-        if (CONFIG.USE_LOCAL_DATA) {
-            const localData = getLocalData();
-            if (localData && localData.pages && localData.pages[CONFIG.currentPage]) {
-                const pageInfo = localData.pages[CONFIG.currentPage];
+        if (CONFIG.wikiData && CONFIG.wikiData.pages) {
+            const pageInfo = CONFIG.wikiData.pages[CONFIG.currentPage];
+            if (pageInfo) {
                 if (pageInfo.record) {
                     pageData = pageInfo.record;
-                    if (CONFIG.DEBUG_MODE) console.log('[DEBUG] 从本地存储读取数据');
+                    if (CONFIG.DEBUG_MODE) console.log('[DEBUG] 从JSON文件读取数据');
                 } else if (pageInfo.content) {
                     pageData = pageInfo;
-                    if (CONFIG.DEBUG_MODE) console.log('[DEBUG] 从本地存储读取数据(直接content)');
+                    if (CONFIG.DEBUG_MODE) console.log('[DEBUG] 从JSON文件读取数据(直接content)');
                 }
             }
         }
@@ -127,7 +139,7 @@ async function loadWikiContent() {
         if (pageData) {
             renderWikiContent(pageData);
         } else {
-            showError('未找到页面数据，请先导入数据文件');
+            showError('未找到页面数据');
         }
         
     } catch (error) {
@@ -178,8 +190,8 @@ function renderWikiContent(data) {
     if (!data || !data.content) {
         if (CONFIG.DEBUG_MODE) console.log('[DEBUG] data.content 为空，显示默认内容');
         container.innerHTML = CONFIG.paperMode 
-            ? '<div class="paper"><p>暂无内容，请导入数据文件</p></div>'
-            : '<div class="empty-state"><p>暂无内容，请导入数据文件</p></div>';
+            ? '<div class="paper"><p>暂无内容</p></div>'
+            : '<div class="empty-state"><p>暂无内容</p></div>';
     } else {
         if (CONFIG.DEBUG_MODE) console.log('[DEBUG] 开始解析Markdown内容');
         
@@ -250,59 +262,7 @@ function renderWikiContent(data) {
     }, 100);
 }
 
-function importFile(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-    
-    if (file.type !== 'application/json' && !file.name.endsWith('.json')) {
-        alert('请选择JSON格式的数据文件');
-        return;
-    }
-    
-    const reader = new FileReader();
-    
-    reader.onload = function(e) {
-        try {
-            const data = JSON.parse(e.target.result);
-            
-            if (!data.pages || typeof data.pages !== 'object') {
-                throw new Error('数据格式不正确，缺少pages字段');
-            }
-            
-            saveLocalData(data);
-            
-            if (CONFIG.DEBUG_MODE) {
-                console.log('[DEBUG] 导入的数据:', data);
-                console.log('[DEBUG] 导入的页面数量:', Object.keys(data.pages).length);
-            }
-            
-            alert(`成功导入 ${Object.keys(data.pages).length} 个页面的数据！`);
-            
-            if (CONFIG.currentPage !== 'home') {
-                loadWikiContent();
-            }
-            
-        } catch (error) {
-            console.error('导入数据失败:', error);
-            alert('导入失败: ' + error.message);
-        }
-    };
-    
-    reader.onerror = function() {
-        alert('读取文件失败');
-    };
-    
-    reader.readAsText(file);
-    
-    event.target.value = '';
-}
-
 function bindEventListeners() {
-    const importFileInput = document.getElementById('importFileInput');
-    if (importFileInput) {
-        importFileInput.addEventListener('change', importFile);
-    }
-    
     document.querySelectorAll('.nav-dropdown').forEach(dropdown => {
         let hideTimeout;
         
@@ -349,15 +309,12 @@ function showError(message) {
     container.innerHTML = `<div class="error-state" style="text-align:center; padding:2rem; color:#e74c3c;">
         <p style="font-size:1.2rem; margin-bottom:1rem;">⚠️ 加载失败</p>
         <p>${message}</p>
-        <button onclick="loadWikiContent()" style="margin-top:1rem; padding:0.5rem 1.5rem; background:#3498db; color:white; border:none; border-radius:4px; cursor:pointer;">
-            重试
-        </button>
     </div>`;
     container.style.display = 'block';
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { initApp, initNavigation, loadWikiContent, renderWikiContent, bindEventListeners, showError, importFile, getLocalData, saveLocalData };
+    module.exports = { initApp, initNavigation, loadWikiContent, renderWikiContent, bindEventListeners, showError, loadWikiData };
 } else {
     document.addEventListener('DOMContentLoaded', function() {
         initApp();
