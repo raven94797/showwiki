@@ -984,6 +984,21 @@ function drawNightOverlay(s) {
 const hotbarEl = document.getElementById('hotbar');
 const slotEls = [];
 function buildHotbar() {
+  HOTBAR_ORDER.forEach((t, i) => {
+    const slot = document.createElement(\"div\");
+    slot.className = \"slot\";
+    const num = document.createElement(\"span\");
+    num.className = \"num\"; num.textContent = i + 1;
+    const cv = document.createElement(\"canvas\");
+    cv.width = cv.height = 64;
+    const cnt = document.createElement(\"span\");
+    cnt.className = \"count\";
+    slot.appendChild(num); slot.appendChild(cv); slot.appendChild(cnt);
+    hotbarEl.appendChild(slot);
+    slotEls.push({ slot, cv, cnt, type: t });
+  });
+}
+
 
 function drawFireflies() {
   ctx.save();
